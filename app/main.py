@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from api import admin_router, auth_router, tasks_router
+from api.exception_handlers import register_api_exception_handlers
 from db.session import Base, SessionLocal, engine
 from repositories.user_repository import UserRepository
 
@@ -44,6 +45,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router)
     app.include_router(tasks_router)
     app.include_router(admin_router)
+    register_api_exception_handlers(app)
     return app
 
 
