@@ -63,34 +63,36 @@ docker compose up --build
 
 ## Скриншоты
 
-Тут просто всё, что снимал в процессе — в основном Swagger (`/docs`), поглядывать удобно.
+Тут всё из процесса, в основном Swagger (`/docs`). Файлы переименованы в `readme-NN.png`, чтобы превью и GitHub не ломались на кириллице и пробелах в путях.
 
-![обзор /docs](README_assets/Снимок экрана 2026-04-17 в 14.54.24.png)
+![обзор /docs](README_assets/readme-01.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.54.33.png)
+![ещё /docs](README_assets/readme-02.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.57.14.png)
+![ещё /docs](README_assets/readme-03.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.57.43.png)
+![ещё /docs](README_assets/readme-04.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.57.49.png)
+![ещё /docs](README_assets/readme-05.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.58.07.png)
+![ещё /docs](README_assets/readme-06.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.58.13.png)
+![ещё /docs](README_assets/readme-07.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.58.27.png)
+![ещё /docs](README_assets/readme-08.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.58.38.png)
+![ещё /docs](README_assets/readme-09.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.58.57.png)
+![ещё /docs](README_assets/readme-10.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.59.07.png)
+![ещё /docs](README_assets/readme-11.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.59.27.png)
+![ещё /docs](README_assets/readme-12.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.59.42.png)
+![ещё /docs](README_assets/readme-13.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 14.59.59.png)
+![ещё /docs](README_assets/readme-14.png)
 
-![ещё /docs](README_assets/Снимок экрана 2026-04-17 в 15.00.09.png)
+![ещё /docs](README_assets/readme-15.png)
+
+![ещё /docs](README_assets/readme-16.png)
