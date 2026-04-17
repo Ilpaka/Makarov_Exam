@@ -9,29 +9,21 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 from pydantic import BaseModel, ConfigDict, field_validator
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, create_engine, or_
-from sqlalchemy.orm import Session, declarative_base, relationship, sessionmaker
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, or_
+from sqlalchemy.orm import Session, relationship
+
+from config import get_settings
+from db.session import Base, SessionLocal, engine, get_db
 
 # ==========================================================
 # CONFIG
 # ==========================================================
 
-DATABASE_URL = "sqlite:///./app.db"
-SECRET_KEY = "super_secret_key_for_demo_project_change_me"
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 60
-REDIS_URL = "redis://localhost:6379/0"
-
-# ==========================================================
-# DB
-# ==========================================================
-
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False}
-)
-SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
-Base = declarative_base()
+_settings = get_settings()
+SECRET_KEY = _settings.secret_key
+ALGORITHM = _settings.algorithm
+ACCESS_TOKEN_EXPIRE_MINUTES = _settings.access_token_expire_minutes
+REDIS_URL = _settings.redis_url
 
 # ==========================================================
 # REDIS
@@ -391,14 +383,6 @@ class TaskService:
 # ==========================================================
 # DEPENDENCIES
 # ==========================================================
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
 
 def get_current_user(
     token: str = Depends(oauth2_scheme),
