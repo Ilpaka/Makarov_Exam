@@ -1,18 +1,23 @@
 import json
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from typing import List, Optional
 
 import redis
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from jose import JWTError, jwt
-from passlib.context import CryptContext
+from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel, ConfigDict, field_validator
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from config import get_settings
+from core.security import (
+    create_access_token,
+    decode_access_token,
+    hash_password,
+    oauth2_scheme,
+    verify_password,
+)
 from db.session import Base, SessionLocal, engine, get_db
 from models import Task, User
 
@@ -20,11 +25,7 @@ from models import Task, User
 # CONFIG
 # ==========================================================
 
-_settings = get_settings()
-SECRET_KEY = _settings.secret_key
-ALGORITHM = _settings.algorithm
-ACCESS_TOKEN_EXPIRE_MINUTES = _settings.access_token_expire_minutes
-REDIS_URL = _settings.redis_url
+REDIS_URL = get_settings().redis_url
 
 # ==========================================================
 # REDIS
@@ -141,39 +142,6 @@ class TaskOut(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
-
-# ==========================================================
-# SECURITY
-# ==========================================================
-
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
-
-
-def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
-
-
-def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
-
-
-def create_access_token(data: dict, expires_minutes: int = ACCESS_TOKEN_EXPIRE_MINUTES) -> str:
-    to_encode = data.copy()
-    expire = datetime.now(timezone.utc) + timedelta(minutes=expires_minutes)
-    to_encode.update({"exp": expire})
-    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
-
-
-def decode_access_token(token: str) -> dict:
-    try:
-        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        return payload
-    except JWTError:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Некорректный или просроченный токен"
-        )
 
 # ==========================================================
 # REPOSITORIES

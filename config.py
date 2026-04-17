@@ -8,8 +8,6 @@ _ENV_FILE = Path(__file__).resolve().parent / ".env"
 
 
 class Settings(BaseSettings):
-    """Значения берутся только из файла `.env` (не из переменных окружения ОС)."""
-
     model_config = SettingsConfigDict(
         env_file=_ENV_FILE,
         env_file_encoding="utf-8",
@@ -25,8 +23,6 @@ class Settings(BaseSettings):
         dotenv_settings: PydanticBaseSettingsSource,
         file_secret_settings: PydanticBaseSettingsSource,
     ) -> tuple[PydanticBaseSettingsSource, ...]:
-        # По умолчанию env_settings идёт после dotenv и перезаписывает .env — отключаем.
-        # file_secret_settings (каталог секретов вроде /run/secrets) тоже не используем.
         return (init_settings, dotenv_settings)
 
     database_url: str = "sqlite:///./app.db"
