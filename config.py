@@ -23,7 +23,8 @@ class Settings(BaseSettings):
         dotenv_settings: PydanticBaseSettingsSource,
         file_secret_settings: PydanticBaseSettingsSource,
     ) -> tuple[PydanticBaseSettingsSource, ...]:
-        return (init_settings, dotenv_settings)
+        # более ранний источник важнее: переменные окружения перекрывают .env (удобно для Docker)
+        return (init_settings, env_settings, dotenv_settings)
 
     database_url: str = "sqlite:///./app.db"
     secret_key: str = "super_secret_key_for_demo_project_change_me"
