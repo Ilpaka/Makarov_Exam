@@ -9,11 +9,12 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 from pydantic import BaseModel, ConfigDict, field_validator
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, or_
-from sqlalchemy.orm import Session, relationship
+from sqlalchemy import or_
+from sqlalchemy.orm import Session
 
 from config import get_settings
 from db.session import Base, SessionLocal, engine, get_db
+from models import Task, User
 
 # ==========================================================
 # CONFIG
@@ -38,36 +39,6 @@ def get_redis_client():
         return None
 
 redis_client = get_redis_client()
-
-# ==========================================================
-# MODELS
-# ==========================================================
-
-class User(Base):
-    __tablename__ = "users"
-
-    id = Column(Integer, primary_key=True, index=True)
-    email = Column(String(255), unique=True, nullable=False, index=True)
-    username = Column(String(100), unique=True, nullable=False, index=True)
-    phone = Column(String(20), nullable=False)
-    hashed_password = Column(String(255), nullable=False)
-    role = Column(String(20), default="user", nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
-
-    tasks = relationship("Task", back_populates="owner", cascade="all, delete")
-
-
-class Task(Base):
-    __tablename__ = "tasks"
-
-    id = Column(Integer, primary_key=True, index=True)
-    title = Column(String(255), nullable=False)
-    description = Column(Text, default="")
-    status = Column(String(30), default="new", nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
-
-    owner_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    owner = relationship("User", back_populates="tasks")
 
 # ==========================================================
 # Pydantic SCHEMAS
